@@ -21,8 +21,8 @@ jobs:
           - os: macos-latest
             target-suffix: apple-darwin
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # ratchet:actions/checkout@v6
-      - uses: cashapp/activate-hermit@8b06fc4d5d6244e2dda86b9fedcfd10510f03483 # ratchet:cashapp/activate-hermit@v1.1.6
+      - uses: actions/checkout@v6.0.2
+      - uses: cashapp/activate-hermit@v1.1.6
         with:
           cache: true
       - id: build
@@ -46,7 +46,7 @@ jobs:
           ARCHIVE="kit-${VERSION}-${HERMIT_OS}-${HERMIT_ARCH}.tar.gz"
           tar czf "${ARCHIVE}" -C "target/${RUST_TARGET}/release" kit
           echo "ARCHIVE=${ARCHIVE}" >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # ratchet:actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v6.0.0
         with:
           name: kit-${{ matrix.arch }}-${{ matrix.target-suffix }}
           path: ${{ steps.build.outputs.ARCHIVE }}
@@ -59,11 +59,11 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # ratchet:actions/checkout@v6
+      - uses: actions/checkout@v6.0.2
         with:
           fetch-depth: 0
-      - uses: cashapp/activate-hermit@8b06fc4d5d6244e2dda86b9fedcfd10510f03483 # ratchet:cashapp/activate-hermit@v1.1.6
-      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # ratchet:actions/download-artifact@v7
+      - uses: cashapp/activate-hermit@v1.1.6
+      - uses: actions/download-artifact@v7.0.0
         with:
           merge-multiple: true
       - run: just release-notes > release-notes.md
